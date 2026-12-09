@@ -775,6 +775,13 @@ $isOltAgg = stripos($PT_OPTIONS[$projectType]['label'] ?? '', 'OLT') !== false; 
             <input type="file" id="file-apd" class="wo-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.rar,.zip" onchange="onFileChange(this)">
           </div>
 
+          <!-- Surat Government (hanya Flagging Area Improvement, opsional — jika ada surat pemda).
+               Dikirim sebagai file_surat_government -> kolom file_surat_government. -->
+          <div class="wo-field" id="field-surat-government-imp" style="display:none;">
+            <label class="wo-label">Surat Government (Jika ada surat pemda)</label>
+            <input type="file" id="file-surat-government-imp" class="wo-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.rar,.zip" onchange="onFileChange(this)">
+          </div>
+
           <!-- Surat Government (hanya tampil bila Government + Fishbone Type = Backbone, wajib) -->
           <div class="wo-field" id="field-surat-government" style="display:none;">
             <label class="wo-label">Surat Government</label>
@@ -1166,6 +1173,9 @@ $isOltAgg = stripos($PT_OPTIONS[$projectType]['label'] ?? '', 'OLT') !== false; 
       const isImprovement = val.toLowerCase() === 'improvement';
       document.getElementById('field-apd').style.display = isImprovement ? 'block' : 'none';
       if (!isImprovement) clearFileInput('file-apd');
+      // Surat Government (Jika ada surat pemda) — hanya Improvement, opsional
+      document.getElementById('field-surat-government-imp').style.display = isImprovement ? 'block' : 'none';
+      if (!isImprovement) clearFileInput('file-surat-government-imp');
       document.getElementById('field-hp-active').style.display = (isDismantle && projectCategory && projectCategory !== '0 Subs Active HFC') ? 'block' : 'none';
 
       document.getElementById('field-project-category').style.display = isDismantle ? 'block' : 'none';
@@ -1620,6 +1630,7 @@ $isOltAgg = stripos($PT_OPTIONS[$projectType]['label'] ?? '', 'OLT') !== false; 
       const fileAbd = document.getElementById('file-abd-cmld');
       const fileKmz = document.getElementById('file-kmz');
       const fileGov = document.getElementById('file-surat-government');
+      const fileGovImp = document.getElementById('file-surat-government-imp');
       const fileApd = document.getElementById('file-apd');
       if (isDismantle && fileAbd.files[0]) fd.append('file_abd_cmld', await compressImage(fileAbd.files[0]));
       if (!isDismantle) {
@@ -1627,6 +1638,8 @@ $isOltAgg = stripos($PT_OPTIONS[$projectType]['label'] ?? '', 'OLT') !== false; 
         else if (isGovernment) fd.append('file_kmz', '');
       }
       if (flaggingType && flaggingType.toLowerCase() === 'improvement' && fileApd.files[0]) fd.append('file_apd', await compressImage(fileApd.files[0]));
+      // Improvement: Surat Government opsional (jika ada surat pemda) -> kolom file_surat_government
+      if (flaggingType && flaggingType.toLowerCase() === 'improvement' && fileGovImp.files[0]) fd.append('file_surat_government', await compressImage(fileGovImp.files[0]));
       const filePenunjukkan = document.getElementById('file-surat-penunjukkan');
       if (isGovernment) {
         fd.append('file_surat_government', fileGov.files[0] ? await compressImage(fileGov.files[0]) : '');
@@ -1741,6 +1754,8 @@ $isOltAgg = stripos($PT_OPTIONS[$projectType]['label'] ?? '', 'OLT') !== false; 
       document.getElementById('file-kmz').value = '';
       clearFileInput('file-apd');
       document.getElementById('field-apd').style.display = 'none';
+      clearFileInput('file-surat-government-imp');
+      document.getElementById('field-surat-government-imp').style.display = 'none';
       document.getElementById('file-surat-government').value = '';
       document.getElementById('inp-hp-active').value = '';
       document.getElementById('field-hp-active').style.display = 'none';
