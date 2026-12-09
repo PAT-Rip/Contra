@@ -1,0 +1,357 @@
+<mxfile host="app.diagrams.net" agent="OpenCode">
+  <diagram id="WOJourneyUserToApproval" name="User Journey WO - Input s.d. Approval">
+    <mxGraphModel dx="1414" dy="789" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="2200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Participant_User" parent="1" style="swimlane;horizontal=1;startSize=40;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=12;labelBackgroundColor=none;" value="NOSA" vertex="1">
+          <mxGeometry height="1500" width="720" x="90" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="SE_User" parent="Participant_User" style="ellipse;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" value="Login CONTRA" vertex="1">
+          <mxGeometry height="50" width="52" x="330" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T_Click" parent="Participant_User" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;arcSize=12;" value="Klik Request Work Order" vertex="1">
+          <mxGeometry height="70" width="220" x="250" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="T_Select" parent="Participant_User" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;arcSize=12;" value="&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;Pilih project type :&lt;/span&gt;&lt;/div&gt;&lt;span style=&quot;color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;A. Relocation &amp;amp; Dismantle&lt;/span&gt;&lt;/div&gt;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;B. Network Reciliency (NR)&lt;/span&gt;&lt;/div&gt;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;C. OLT AGG&lt;/span&gt;&lt;/div&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="90" width="220" x="250" y="314" as="geometry" />
+        </mxCell>
+        <mxCell id="GW_Type" parent="Participant_User" style="rhombus;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" value="Tipe?" vertex="1">
+          <mxGeometry height="80" width="80" x="320" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="T_FormA" parent="Participant_User" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;arcSize=12;" value="Isi form Relocation" vertex="1">
+          <mxGeometry height="90" width="220" x="140" y="594" as="geometry" />
+        </mxCell>
+        <mxCell id="T_FormBC" parent="Participant_User" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;arcSize=12;" value="Isi form NR / OLT" vertex="1">
+          <mxGeometry height="90" width="220" x="360" y="594" as="geometry" />
+        </mxCell>
+        <mxCell id="T_Submit" parent="Participant_User" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;arcSize=12;" value="Validasi &amp;amp; Submit" vertex="1">
+          <mxGeometry height="90" width="220" x="250" y="734" as="geometry" />
+        </mxCell>
+        <mxCell id="T_Confirm" parent="Participant_User" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;arcSize=12;" value="Lihat konfirmasi WO" vertex="1">
+          <mxGeometry height="90" width="220" x="250" y="874" as="geometry" />
+        </mxCell>
+        <mxCell id="T_Wait" parent="Participant_User" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;arcSize=12;" value="Cek status: Waiting for Approval" vertex="1">
+          <mxGeometry height="90" width="220" x="250" y="1014" as="geometry" />
+        </mxCell>
+        <mxCell id="T_Receive" parent="Participant_User" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;arcSize=12;" value="Lihat Status Updates" vertex="1">
+          <mxGeometry height="90" width="220" x="250" y="1154" as="geometry" />
+        </mxCell>
+        <mxCell id="EE_User" parent="Participant_User" style="ellipse;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" value="Status diketahui" vertex="1">
+          <mxGeometry height="56" width="58" x="331" y="1310" as="geometry" />
+        </mxCell>
+        <mxCell id="SF_U1" edge="1" parent="Participant_User" source="SE_User" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;entryX=0.481;entryY=-0.017;entryDx=0;entryDy=0;entryPerimeter=0;" target="T_Click" value="">
+          <mxGeometry relative="1" x="-0.3362" as="geometry">
+            <mxPoint x="356" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Participant_Approver" parent="1" style="swimlane;horizontal=1;startSize=40;html=1;fontStyle=1;fontSize=12;fillColor=none;labelBackgroundColor=none;" value="Linknet" vertex="1">
+          <mxGeometry height="1760" width="820" x="1000" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="SE_App" parent="Participant_Approver" style="ellipse;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" value="Login approver" vertex="1">
+          <mxGeometry height="36" width="36" x="392" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T_Notif" parent="Participant_Approver" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;arcSize=12;" value="Lihat bell notifikasi" vertex="1">
+          <mxGeometry height="90" width="220" x="300" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="T_OpenApp" parent="Participant_Approver" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;arcSize=12;" value="Buka Work Order Approval" vertex="1">
+          <mxGeometry height="90" width="220" x="300" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="T_Filter" parent="Participant_Approver" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;arcSize=12;" value="Filter &amp;amp; lihat detail" vertex="1">
+          <mxGeometry height="90" width="220" x="300" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="GW_Access" parent="Participant_Approver" style="rhombus;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" value="Hak Akses sesuai?" vertex="1">
+          <mxGeometry height="80" width="80" x="370" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="T_NoAccess" parent="Participant_Approver" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#f5f5f5;strokeColor=#999999;strokeWidth=1;arcSize=12;" value="No approval access" vertex="1">
+          <mxGeometry height="90" width="220" x="60" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="EE_AppNo" parent="Participant_Approver" style="ellipse;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" value="Tidak diproses" vertex="1">
+          <mxGeometry height="36" width="36" x="122" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="GW_WStatus" parent="Participant_Approver" style="rhombus;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" value="Status WO?" vertex="1">
+          <mxGeometry height="80" width="80" x="370" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="T_ViewDone" parent="Participant_Approver" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;arcSize=12;" value="Lihat badge hasil" vertex="1">
+          <mxGeometry height="90" width="220" x="310" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="EE_AppView" parent="Participant_Approver" style="ellipse;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" value="Selesai" vertex="1">
+          <mxGeometry height="46" width="50" x="620" y="892" as="geometry" />
+        </mxCell>
+        <mxCell id="T_Decide" parent="Participant_Approver" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;arcSize=12;" value="Ambil keputusan" vertex="1">
+          <mxGeometry height="90" width="220" x="110" y="975" as="geometry" />
+        </mxCell>
+        <mxCell id="GW_Decision" parent="Participant_Approver" style="rhombus;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="80" width="80" x="370" y="1140" as="geometry" />
+        </mxCell>
+        <mxCell id="T_Approve" parent="Participant_Approver" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;arcSize=12;" value="&lt;span&gt;Approve + konfirmasi&lt;/span&gt;" vertex="1">
+          <mxGeometry height="90" width="220" x="81" y="1280" as="geometry" />
+        </mxCell>
+        <mxCell id="T_Reject" parent="Participant_Approver" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;arcSize=12;" value="Reject + alasan" vertex="1">
+          <mxGeometry height="90" width="220" x="501" y="1280" as="geometry" />
+        </mxCell>
+        <mxCell id="T_Send" parent="Participant_Approver" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;arcSize=12;" value="Kirim keputusan" vertex="1">
+          <mxGeometry height="90" width="220" x="300" y="1420" as="geometry" />
+        </mxCell>
+        <mxCell id="T_Toast" parent="Participant_Approver" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;arcSize=12;" value="View Approval Status" vertex="1">
+          <mxGeometry height="90" width="220" x="300" y="1560" as="geometry" />
+        </mxCell>
+        <mxCell id="EE_App" parent="Participant_Approver" style="ellipse;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=none;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" value="Keputusan terkirim" vertex="1">
+          <mxGeometry height="56" width="58" x="381" y="1690" as="geometry" />
+        </mxCell>
+        <mxCell id="SF_A9" edge="1" parent="Participant_Approver" source="T_ViewDone" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;" target="EE_AppView" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="915" />
+            </Array>
+            <mxPoint x="410" y="970" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_A12" edge="1" parent="Participant_Approver" source="GW_Decision" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="T_Approve" value="&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Approve&lt;/span&gt;">
+          <mxGeometry relative="1" x="0.0357" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="1250" />
+              <mxPoint x="190" y="1250" />
+            </Array>
+            <mxPoint x="375" y="1220" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_A14" edge="1" parent="Participant_Approver" source="T_Approve" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="T_Send" value="">
+          <mxGeometry relative="1" x="-0.037" as="geometry">
+            <Array as="points">
+              <mxPoint x="190" y="1395" />
+              <mxPoint x="410" y="1395" />
+            </Array>
+            <mxPoint x="375" y="1420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_A15" edge="1" parent="Participant_Approver" source="T_Reject" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="T_Send" value="">
+          <mxGeometry relative="1" x="0.0438" as="geometry">
+            <mxPoint x="375" y="1420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_A10" edge="1" parent="Participant_Approver" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;" value="&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Waiting for Approval&lt;/span&gt;">
+          <mxGeometry relative="1" x="-0.0901" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="410" y="828.17" />
+              <mxPoint x="210" y="828.17" />
+              <mxPoint x="210" y="971.8700000000001" />
+            </Array>
+            <mxPoint x="410" y="788.17" as="sourcePoint" />
+            <mxPoint x="210" y="971.8200000000002" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_U3" edge="1" parent="1" source="T_Click" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="T_Select" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="SF_U4" edge="1" parent="1" source="T_Select" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="GW_Type" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="SF_U5" edge="1" parent="1" source="GW_Type" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="T_FormA" value="&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;A&lt;/span&gt;">
+          <mxGeometry relative="1" x="-0.1724" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="644" />
+              <mxPoint x="340" y="644" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_U6" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="T_FormBC" value="&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;B / C&lt;/span&gt;">
+          <mxGeometry relative="1" x="-0.0222" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="450" y="644" />
+              <mxPoint x="570" y="644" />
+            </Array>
+            <mxPoint x="450" y="614" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_U7" edge="1" parent="1" source="T_FormA" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="T_Submit" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="764" />
+              <mxPoint x="350" y="789" />
+              <mxPoint x="460" y="789" />
+              <mxPoint x="460" y="814" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_U8" edge="1" parent="1" source="T_FormBC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="T_Submit" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="764" />
+              <mxPoint x="570" y="789" />
+              <mxPoint x="460" y="789" />
+              <mxPoint x="460" y="814" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_U9" edge="1" parent="1" source="T_Submit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="T_Confirm" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="904" />
+              <mxPoint x="460" y="929" />
+              <mxPoint x="460" y="929" />
+              <mxPoint x="460" y="954" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_U10" edge="1" parent="1" source="T_Confirm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="T_Wait" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="1044" />
+              <mxPoint x="460" y="1069" />
+              <mxPoint x="460" y="1069" />
+              <mxPoint x="460" y="1094" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_U11" edge="1" parent="1" source="T_Wait" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="T_Receive" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="1184" />
+              <mxPoint x="460" y="1209" />
+              <mxPoint x="460" y="1209" />
+              <mxPoint x="460" y="1234" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_U12" edge="1" parent="1" source="T_Receive" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="EE_User" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="SF_A1" edge="1" parent="1" source="SE_App" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="T_Notif" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1410" y="176" />
+              <mxPoint x="1410" y="208" />
+              <mxPoint x="1410" y="208" />
+              <mxPoint x="1410" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_A2" edge="1" parent="1" source="T_Notif" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="T_OpenApp" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1410" y="330" />
+              <mxPoint x="1410" y="355" />
+              <mxPoint x="1410" y="355" />
+              <mxPoint x="1410" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_A3" edge="1" parent="1" source="T_OpenApp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="T_Filter" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1410" y="470" />
+              <mxPoint x="1410" y="495" />
+              <mxPoint x="1410" y="495" />
+              <mxPoint x="1410" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_A4" edge="1" parent="1" source="T_Filter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="GW_Access" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1410" y="610" />
+              <mxPoint x="1410" y="635" />
+              <mxPoint x="1410" y="635" />
+              <mxPoint x="1410" y="660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_A5" edge="1" parent="1" source="GW_Access" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="T_NoAccess" value="&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;tidak&lt;/span&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1410" y="760" />
+              <mxPoint x="1170" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_A6" edge="1" parent="1" source="T_NoAccess" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="EE_AppNo" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1170" y="890" />
+              <mxPoint x="1170" y="915" />
+              <mxPoint x="1140" y="915" />
+              <mxPoint x="1140" y="940" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_A7" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" value="&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;ya&lt;/span&gt;">
+          <mxGeometry relative="1" x="0.3333" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1410" y="740" as="sourcePoint" />
+            <mxPoint x="1410" y="800" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_A8" edge="1" parent="1" source="GW_WStatus" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="T_ViewDone" value="&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Done Approval&lt;/span&gt;">
+          <mxGeometry relative="1" x="0.4286" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1410" y="900" />
+              <mxPoint x="1410" y="900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_A11" edge="1" parent="1" source="T_Decide" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="GW_Decision" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1410" y="1170" />
+              <mxPoint x="1410" y="1195" />
+              <mxPoint x="1410" y="1195" />
+              <mxPoint x="1410" y="1220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_A13" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="T_Reject" value="&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Reject&lt;/span&gt;">
+          <mxGeometry relative="1" x="-0.0037" as="geometry">
+            <Array as="points">
+              <mxPoint x="1410" y="1300" />
+              <mxPoint x="1410" y="1330" />
+              <mxPoint x="1565" y="1330" />
+            </Array>
+            <mxPoint x="1410" y="1310" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_A16" edge="1" parent="1" source="T_Send" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="T_Toast" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1410" y="1590" />
+              <mxPoint x="1410" y="1615" />
+              <mxPoint x="1410" y="1615" />
+              <mxPoint x="1410" y="1640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SF_A17" edge="1" parent="1" source="T_Toast" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1;fontSize=10;labelBackgroundColor=none;" target="EE_App" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1410" y="1730" />
+              <mxPoint x="1410" y="1755" />
+              <mxPoint x="1410" y="1755" />
+              <mxPoint x="1410" y="1780" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MF_Submit" edge="1" parent="1" source="T_Submit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=8 8;endArrow=open;endFill=0;strokeColor=#7d3c98;strokeWidth=2;fontSize=10;labelBackgroundColor=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;startArrow=none;startFill=0;" target="T_Notif" value="&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;WO masuk antrean approval&lt;/span&gt;">
+          <mxGeometry relative="1" x="-0.2317" as="geometry">
+            <Array as="points">
+              <mxPoint x="910" y="859" />
+              <mxPoint x="910" y="285" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MF_Decision" edge="1" parent="1" source="T_Send" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=8 8;endArrow=open;endFill=0;strokeColor=#7d3c98;strokeWidth=2;fontSize=10;labelBackgroundColor=none;" target="T_Receive" value="&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Approved / Rejected + remark&lt;/span&gt;">
+          <mxGeometry relative="1" x="0.0625" as="geometry">
+            <Array as="points">
+              <mxPoint x="910" y="1545" />
+              <mxPoint x="910" y="1280" />
+              <mxPoint x="560" y="1280" />
+              <mxPoint x="560" y="1279" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

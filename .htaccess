@@ -1,0 +1,16 @@
+# ============================================================
+#  contra/.htaccess — Proteksi folder sensitif
+#
+#  1) Backend config (kredensial DB/SMTP) — dilarang diakses
+#     langsung via web; cukup di-load dengan require_once.
+#  2) Lockdown default: matikan listing direktori.
+# ============================================================
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Seluruh URL di bawah /backend/ → 403 (lapisan kedua)
+    RewriteRule ^backend(/|$) - [F,L,NC]
+</IfModule>
