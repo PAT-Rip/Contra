@@ -18,7 +18,6 @@
  * Alur status (terbaru â†’ terlama):
  *   05. Need Assign â†’ 04. NY Progress â†’ 03. On Progress â†’ 02. Waiting Approval â†’ 01. Approved
  *   05. Need Assign â†’ 06. No Need (area tidak perlu dikerjakan, oleh PM (Closure))
- *   05. Need Assign â†’ 07. Rejected (reject area oleh PM (Closure))
  *
  * Relasi master â†” summary (sama dengan submit_closure.php):
  *   vendor (master: contractor_activation) + region + cluster_name + fdt_id
@@ -74,7 +73,6 @@ $statusOrder = [
     '02. Waiting Approval' => 4,
     '01. Approved'         => 5,
     '06. No Need'          => 6,
-    '07. Rejected'         => 7,
 ];
 $allStatuses = array_keys($statusOrder);
 
@@ -87,7 +85,8 @@ function normalize_closure_status($status)
     $s = trim((string)$status);
     if ($s === '01. RFA')         return '01. Approved';
     if ($s === '04. NY Splicing') return '04. NY Progress';
-    if ($s === '06. Rejected')    return '07. Rejected';
+    // status '06. Rejected' / '07. Rejected' sudah dihapus → data lama dibaca sebagai '06. No Need'
+    if ($s === '06. Rejected' || $s === '07. Rejected') return '06. No Need';
     return $s;
 }
 

@@ -451,11 +451,6 @@ $is_vendor_closure = ($access === 'Vendor (Closure)');
       color: var(--danger);
     }
 
-    .s-07 {
-      background: #fee2e2;
-      color: #b91c1c;
-    }
-
     /* ── TOOLBAR ── */
     .toolbar {
       display: flex;
@@ -1315,18 +1310,6 @@ $is_vendor_closure = ($access === 'Vendor (Closure)');
       color: #fff;
     }
 
-    .cell-btn.assign-reject {
-      color: #b91c1c;
-      border-color: #fca5a5;
-      background: #fee2e2;
-      justify-content: center;
-    }
-
-    .cell-btn.assign-reject:hover {
-      background: #dc2626;
-      color: #fff;
-    }
-
     /* Tombol Change Status (kolom Status: 04. NY Progress <-> 06. No Need) */
     .status-cell {
       display: inline-flex;
@@ -1358,12 +1341,6 @@ $is_vendor_closure = ($access === 'Vendor (Closure)');
       background: #fef9c3;
       color: #a16207;
       border-color: #fde047;
-    }
-
-    .assign-badge.rejected {
-      background: #fee2e2;
-      color: #b91c1c;
-      border-color: #fca5a5;
     }
 
     /* Hasil assign (semua akses): badge tipe + tombol info */
@@ -2485,6 +2462,17 @@ $is_vendor_closure = ($access === 'Vendor (Closure)');
       color: #fff;
     }
 
+    .btn-act.noneed {
+      color: #a16207;
+      border-color: #fde047;
+      background: #fef9c3;
+    }
+
+    .btn-act.noneed:hover:not(:disabled) {
+      background: #ca8a04;
+      color: #fff;
+    }
+
     .btn-act.rollback {
       color: #7c2d12;
       border-color: #fdba74;
@@ -2801,7 +2789,6 @@ $is_vendor_closure = ($access === 'Vendor (Closure)');
           <option value="04. NY Progress">04. NY Progress</option>
           <option value="05. Need Assign">05. Need Assign</option>
           <option value="06. No Need">06. No Need</option>
-          <option value="07. Rejected">07. Rejected</option>
         </select>
         <!-- Multi-select vendor filter for detail table (tidak untuk Vendor (Closure)) -->
         <?php if (!$is_vendor_closure): ?>
@@ -2887,23 +2874,23 @@ $is_vendor_closure = ($access === 'Vendor (Closure)');
     </div>
   </div>
 
-  <!-- ── REJECT AREA MODAL (PM Closure) ── -->
-  <div class="modal-overlay" id="reject-area-modal" onclick="closeModalOnBackdrop(event,'reject-area-modal')">
+  <!-- ── NO NEED AREA MODAL (PM Closure) ── -->
+  <div class="modal-overlay" id="no-need-area-modal" onclick="closeModalOnBackdrop(event,'no-need-area-modal')">
     <div class="modal-box" style="max-width:520px;">
       <div class="modal-header">
         <div>
-          <div class="modal-title"><i class="bi bi-x-circle"></i> Reject Area</div>
-          <div class="modal-subtitle" id="reject-area-modal-subtitle"></div>
+          <div class="modal-title"><i class="bi bi-slash-circle"></i> No Need Area</div>
+          <div class="modal-subtitle" id="no-need-area-modal-subtitle"></div>
         </div>
-        <button class="modal-close" onclick="closeModal('reject-area-modal')"><i class="bi bi-x-lg"></i></button>
+        <button class="modal-close" onclick="closeModal('no-need-area-modal')"><i class="bi bi-x-lg"></i></button>
       </div>
       <div class="modal-body">
-        <p style="margin:0 0 8px;color:var(--muted);font-size:12.5px;">Status area ini akan menjadi <strong>07. Rejected</strong>. Isi remark / alasan reject:</p>
-        <textarea class="act-textarea" id="reject-area-remark-input" style="width:100%;min-height:90px;" placeholder="Remark reject (wajib diisi)"></textarea>
+        <p style="margin:0 0 8px;color:var(--muted);font-size:12.5px;">Status area ini akan menjadi <strong>06. No Need</strong>. Isi remark / alasan No Need:</p>
+        <textarea class="act-textarea" id="no-need-area-remark-input" style="width:100%;min-height:90px;" placeholder="Remark No Need (wajib diisi)"></textarea>
       </div>
       <div class="modal-footer" style="display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--border);">
-        <button class="btn-act cancel" onclick="closeModal('reject-area-modal')">Batal</button>
-        <button class="btn-act reject" id="reject-area-modal-confirm"><i class="bi bi-send"></i> Submit Reject</button>
+        <button class="btn-act cancel" onclick="closeModal('no-need-area-modal')">Batal</button>
+        <button class="btn-act noneed" id="no-need-area-modal-confirm"><i class="bi bi-send"></i> Submit No Need</button>
       </div>
     </div>
   </div>
@@ -3076,7 +3063,6 @@ $is_vendor_closure = ($access === 'Vendor (Closure)');
       '02. Waiting Approval': 's-02',
       '01. Approved': 's-01',
       '06. No Need': 's-06',
-      '07. Rejected': 's-07',
     };
     const STATUS_ICON = {
       '05. Need Assign': 'bi-clipboard-plus',
@@ -3085,7 +3071,6 @@ $is_vendor_closure = ($access === 'Vendor (Closure)');
       '02. Waiting Approval': 'bi-hourglass-split',
       '01. Approved': 'bi-patch-check-fill',
       '06. No Need': 'bi-slash-circle-fill',
-      '07. Rejected': 'bi-x-octagon-fill',
     };
     // urutan tampil: 01 → 07 (dipakai pivot, filter, dan sort kolom Survey Status)
     const STATUS_ORDER = {
@@ -3095,13 +3080,11 @@ $is_vendor_closure = ($access === 'Vendor (Closure)');
       '04. NY Progress': 4,
       '05. Need Assign': 5,
       '06. No Need': 6,
-      '07. Rejected': 7,
     };
     const PAGE_SIZE = 25;
     const WAITING_APPROVAL_STATUS = '02. Waiting Approval';
     const NEED_ASSIGN_STATUS = '05. Need Assign';
     const NO_NEED_STATUS = '06. No Need';
-    const REJECTED_STATUS = '07. Rejected';
     const USER_ACCESS = <?php echo json_encode($access); ?>;
     const IS_PM_CLOSURE = USER_ACCESS === 'PM (Closure)';
     const IS_VENDOR_CLOSURE = USER_ACCESS === 'Vendor (Closure)';
@@ -3550,7 +3533,7 @@ $is_vendor_closure = ($access === 'Vendor (Closure)');
 
     // ── ASSIGN COLUMN ─────────────────────────────────────────────────────────────
     // Kolom Assign tampil untuk semua akses:
-    //  - PM (Closure) & status '05. Need Assign' → tombol Vendor / QA Team / No Need / Reject
+    //  - PM (Closure) & status '05. Need Assign' → tombol Vendor / QA Team / No Need
     //  - Sudah di-assign → badge tipe + tombol (i) berisi assign_by & assign_date
     //  - Selain itu → strip
     function assignCellHtml(r, idx) {
@@ -3562,31 +3545,27 @@ $is_vendor_closure = ($access === 'Vendor (Closure)');
           <div class="assign-actions">
             <button class="cell-btn assign-vendor" title="Assign Vendor" onclick="openAssignModal(${idx},'vendor')"><i class="bi bi-person-badge"></i> Vendor</button>
             <button class="cell-btn assign-ticket" title="Assign QA Team" onclick="openAssignModal(${idx},'ticket')"><i class="bi bi-ticket-detailed"></i> QA Team</button>
-            <button class="cell-btn assign-noneed" title="Tandai area No Need" onclick="submitNoNeedArea(${idx}, this)"><i class="bi bi-slash-circle"></i> No Need</button>
-            <button class="cell-btn assign-reject" title="Reject Area" onclick="openRejectAreaModal(${idx})"><i class="bi bi-x-circle"></i> Reject</button>
+            <button class="cell-btn assign-noneed" title="Tandai area No Need" onclick="openNoNeedAreaModal(${idx})"><i class="bi bi-slash-circle"></i> No Need</button>
           </div>
         </td>`;
       }
 
       if (status === NO_NEED_STATUS) {
-        return `<td class="center assign-col">
-          <div class="assign-result">
-            <span class="assign-badge no-need"><i class="bi bi-slash-circle-fill"></i>No Need</span>
-          </div>
-        </td>`;
-      }
-
-      if (status === REJECTED_STATUS) {
-        return `<td class="center assign-col">
-          <div class="assign-result">
-            <span class="assign-badge rejected"><i class="bi bi-x-circle-fill"></i>Rejected</span>
+        // remark & tanggal tersimpan di kolom reject_remark / reject_date (area di-No Need oleh PM Closure).
+        // Baris hasil toggle 04 → 06 (tombol Change) tidak punya remark → tombol (i) tidak ditampilkan.
+        const nnRemark = (r.reject_remark || '').trim();
+        const nnDate = (r.reject_date || '').trim();
+        const nnInfo = (nnRemark || nnDate) ? `
             <button class="assign-info" type="button"
-              data-key="rj|${escAttr(r.closure_id || '')}"
-              data-rj-remark="${escAttr(r.reject_remark || '')}"
-              data-rj-date="${escAttr(r.reject_date || '')}"
-              onmouseenter="showRejectInfo(event,this,false)"
+              data-key="nn|${escAttr(r.closure_id || '')}"
+              data-nn-remark="${escAttr(nnRemark)}"
+              data-nn-date="${escAttr(nnDate)}"
+              onmouseenter="showNoNeedInfo(event,this,false)"
               onmouseleave="hideAssignInfoIfUnpinned()"
-              onclick="showRejectInfo(event,this,true)">i</button>
+              onclick="showNoNeedInfo(event,this,true)">i</button>` : '';
+        return `<td class="center assign-col">
+          <div class="assign-result">
+            <span class="assign-badge no-need"><i class="bi bi-slash-circle-fill"></i>No Need</span>${nnInfo}
           </div>
         </td>`;
       }
@@ -4207,11 +4186,11 @@ $is_vendor_closure = ($access === 'Vendor (Closure)');
       }
     }
 
-    // ── REJECT AREA (khusus PM Closure, status '05. Need Assign') ─────────────────
-    let rejectAreaBusy = false;
+    // ── NO NEED AREA (khusus PM Closure, status '05. Need Assign') ────────────────
+    // Remark wajib diisi. Disimpan di summary_closure.reject_remark + reject_date.
     let noNeedAreaBusy = false;
 
-    function showRejectInfo(ev, el, pin) {
+    function showNoNeedInfo(ev, el, pin) {
       if (ev) ev.stopPropagation();
       const key = el.dataset.key || '';
       if (pin && assignPopPinned && assignPopKey === key) {
@@ -4220,14 +4199,14 @@ $is_vendor_closure = ($access === 'Vendor (Closure)');
       }
       hideAssignInfo();
 
-      const remark = (el.dataset.rjRemark || '').trim();
-      const date = (el.dataset.rjDate || '').trim();
+      const remark = (el.dataset.nnRemark || '').trim();
+      const date = (el.dataset.nnDate || '').trim();
       const pop = document.createElement('div');
       pop.className = 'assign-pop';
       pop.style.whiteSpace = 'pre-wrap';
       pop.style.overflowWrap = 'anywhere';
-      pop.innerHTML = `<div><strong>Reject Remark:</strong> ${escHtml(remark || '—')}</div>` +
-        (date ? `<div><strong>Reject Date:</strong> ${escHtml(formatDateTime(date))}</div>` : '');
+      pop.innerHTML = `<div><strong>No Need Remark:</strong> ${escHtml(remark || '—')}</div>` +
+        (date ? `<div><strong>No Need Date:</strong> ${escHtml(formatDateTime(date))}</div>` : '');
       document.body.appendChild(pop);
 
       const rect = el.getBoundingClientRect();
@@ -4239,33 +4218,33 @@ $is_vendor_closure = ($access === 'Vendor (Closure)');
       assignPopKey = key;
     }
 
-    function openRejectAreaModal(idx) {
+    function openNoNeedAreaModal(idx) {
       const row = filteredRows[idx];
       if (!row) return;
       if (!IS_PM_CLOSURE || row.survey_status !== NEED_ASSIGN_STATUS) {
-        showToast('Reject hanya bisa dilakukan PM (Closure) untuk status 05. Need Assign.', true);
+        showToast('No Need hanya bisa dilakukan PM (Closure) untuk status 05. Need Assign.', true);
         return;
       }
-      document.getElementById('reject-area-modal-subtitle').textContent =
+      document.getElementById('no-need-area-modal-subtitle').textContent =
         `${row.cluster_name || '-'} · ${row.fdt_id || 'Tanpa FDT'} · ${row.vendor || '-'}`;
-      const ta = document.getElementById('reject-area-remark-input');
+      const ta = document.getElementById('no-need-area-remark-input');
       ta.value = '';
-      const btn = document.getElementById('reject-area-modal-confirm');
+      const btn = document.getElementById('no-need-area-modal-confirm');
       btn.disabled = false;
-      btn.onclick = () => submitRejectArea(row);
-      openModal('reject-area-modal');
+      btn.onclick = () => submitNoNeedArea(row);
+      openModal('no-need-area-modal');
       ta.focus();
     }
 
-    async function submitRejectArea(row) {
-      if (rejectAreaBusy) return;
-      const remark = (document.getElementById('reject-area-remark-input').value || '').trim();
+    async function submitNoNeedArea(row) {
+      if (noNeedAreaBusy || !IS_PM_CLOSURE) return;
+      const remark = (document.getElementById('no-need-area-remark-input').value || '').trim();
       if (!remark) {
-        showToast('Remark reject wajib diisi.', true);
+        showToast('Remark No Need wajib diisi.', true);
         return;
       }
-      rejectAreaBusy = true;
-      const btn = document.getElementById('reject-area-modal-confirm');
+      noNeedAreaBusy = true;
+      const btn = document.getElementById('no-need-area-modal-confirm');
       btn.disabled = true;
       try {
         const res = await fetch('../../API/admin/survey/reject_closure_area.php', {
@@ -4282,50 +4261,14 @@ $is_vendor_closure = ($access === 'Vendor (Closure)');
           })
         });
         const data = await res.json().catch(() => ({ success: false, message: 'Respons server tidak valid.' }));
-        if (!res.ok || !data.success) throw new Error(data.message || `Reject gagal (HTTP ${res.status}).`);
-
-        closeModal('reject-area-modal');
-        showToast(data.message || 'Area berhasil di-reject.');
-        fetchData(); // refresh pivot, filter & tabel
-      } catch (e) {
-        showToast(e.message || 'Reject gagal.', true);
-        btn.disabled = false;
-      } finally {
-        rejectAreaBusy = false;
-      }
-    }
-
-    async function submitNoNeedArea(idx, btn) {
-      if (noNeedAreaBusy || !IS_PM_CLOSURE) return;
-      const row = filteredRows[idx];
-      if (!row || row.survey_status !== NEED_ASSIGN_STATUS) {
-        showToast('No Need hanya bisa dilakukan PM (Closure) untuk status 05. Need Assign.', true);
-        return;
-      }
-      noNeedAreaBusy = true;
-      if (btn) btn.disabled = true;
-      try {
-        const res = await fetch('../../API/admin/survey/reject_closure_area.php', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            mode: 'no_need',
-            vendor: row.vendor || '',
-            region: row.region || '',
-            cluster_name: row.cluster_name || '',
-            cluster_id: row.cluster_id || '',
-            fdt_id: row.fdt_id || '',
-            pid_feeder: row.pid_feeder || ''
-          })
-        });
-        const data = await res.json().catch(() => ({ success: false, message: 'Respons server tidak valid.' }));
         if (!res.ok || !data.success) throw new Error(data.message || `No Need gagal (HTTP ${res.status}).`);
 
+        closeModal('no-need-area-modal');
         showToast(data.message || 'Area berhasil ditandai 06. No Need.');
         fetchData(); // refresh pivot, filter & tabel
       } catch (e) {
         showToast(e.message || 'No Need gagal.', true);
-        if (btn) btn.disabled = false;
+        btn.disabled = false;
       } finally {
         noNeedAreaBusy = false;
       }

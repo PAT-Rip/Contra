@@ -2,18 +2,18 @@
 
 /**
  * API/admin/survey/reject_closure_area.php
- * Menandai area Closure dari tabel Survey Details (khusus akses PM (Closure)).
- * Hanya untuk area baru dari master_rbl ('05. Need Assign').
+ * Menandai area Closure sebagai '06. No Need' dari tabel Survey Details
+ * (khusus akses PM (Closure)). Hanya untuk area baru dari master_rbl ('05. Need Assign').
+ * (Nama file dipertahankan; status '07. Rejected' sudah dihapus.)
  *
  * Input (POST JSON):
- *   mode   : 'reject' (default) | 'no_need'
- *   remark : wajib bila mode='reject'; opsional bila mode='no_need'
+ *   remark : wajib (alasan No Need)
  *   vendor, region, cluster_name, cluster_id, fdt_id, pid_feeder
  *
  * Aksi:
- *   reject  → INSERT summary_closure dengan survey_status = '07. Rejected'
- *   no_need → INSERT summary_closure dengan survey_status = '06. No Need'
- *   reject_date = waktu klik (WIB, DATETIME), reject_remark = remark (bila ada).
+ *   INSERT summary_closure dengan survey_status = '06. No Need'
+ *   reject_date = waktu klik (WIB, DATETIME), reject_remark = remark.
+ *   (kolom reject_date / reject_remark tetap dipakai agar tidak perlu migrasi skema)
  */
 
 ini_set('display_errors', 0);
@@ -34,7 +34,6 @@ set_error_handler(function ($no, $str, $file, $line) {
     out(500, ['success' => false, 'message' => "$str in $file line $line"]);
 });
 
-const REJECTED_STATUS = '07. Rejected';
 const NO_NEED_STATUS  = '06. No Need';
 const TICKET_VENDOR   = 'QA Team';
 
@@ -51,12 +50,6 @@ require_once '../../../backend/config.php';
 
 $in = json_decode(file_get_contents('php://input'), true) ?: [];
 
-$mode         = strtolower(trim((string)($in['mode'] ?? 'reject')));
-$is_no_need   = ($mode === 'no_need');
-if (!in_array($mode, ['reject', 'no_need'], true)) {
-    out(400, ['success' => false, 'message' => 'Mode tidak valid (reject / no_need).']);
-}
-
 $remark       = trim((string)($in['remark'] ?? ''));
 $vendor       = trim((string)($in['vendor'] ?? ''));
 $region       = trim((string)($in['region'] ?? ''));
@@ -65,8 +58,8 @@ $cluster_id   = trim((string)($in['cluster_id'] ?? ''));
 $fdt_id       = trim((string)($in['fdt_id'] ?? ''));
 $pid_feeder   = trim((string)($in['pid_feeder'] ?? ''));
 
-if (!$is_no_need && $remark === '') {
-    out(400, ['success' => false, 'message' => 'Remark / alasan reject wajib diisi.']);
+if ($remark === '') {
+    out(400, ['success' => false, 'message' => 'Remark / alasan No Need wajib diisi.']);
 }
 $remark = function_exists('mb_substr') ? mb_substr($remark, 0, 2000) : substr($remark, 0, 2000);
 if ($region === '' || $cluster_name === '') {
@@ -158,7 +151,7 @@ function generateClosureId($conn)
 }
 
 $reject_date   = (new DateTime('now', new DateTimeZone('Asia/Jakarta')))->format('Y-m-d H:i:s');
-$status        = $is_no_need ? NO_NEED_STATUS : REJECTED_STATUS;
+$status        = NO_NEED_STATUS;
 $total_closure = null;
 $condition     = null;
 $survey_time   = null;
@@ -197,8 +190,7 @@ try {
 
 out(200, [
     'success'       => true,
-    'message'       => $is_no_need ? 'Area berhasil ditandai 06. No Need.' : 'Area berhasil di-reject.',
-    'mode'          => $mode,
+    'message'       => 'Area berhasil ditandai 06. No Need.',
     'closure_id'    => $closure_id,
     'survey_status' => $status,
     'reject_date'   => $reject_date,

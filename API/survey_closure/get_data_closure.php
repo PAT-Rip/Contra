@@ -44,7 +44,7 @@ function normalize_closure_status($status)
     $s = trim((string)$status);
     if ($s === '01. RFA')         return '01. Approved';
     if ($s === '04. NY Splicing') return '04. NY Progress';
-    if ($s === '06. Rejected')    return '07. Rejected';
+    if ($s === '06. Rejected' || $s === '07. Rejected') return '06. No Need';
     return $s;
 }
 
