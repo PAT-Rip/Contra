@@ -1327,6 +1327,33 @@ $is_vendor_closure = ($access === 'Vendor (Closure)');
       color: #fff;
     }
 
+    /* Tombol Change Status (kolom Status: 04. NY Progress <-> 06. No Need) */
+    .status-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .cell-btn.status-toggle {
+      padding: 2px 8px;
+      font-size: 11px;
+      color: #475569;
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .cell-btn.status-toggle:hover {
+      background: #6366f1;
+      border-color: #6366f1;
+      color: #fff;
+    }
+
+    .cell-btn.status-toggle:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
     .assign-badge.no-need {
       background: #fef9c3;
       color: #a16207;
@@ -3085,6 +3112,9 @@ $is_vendor_closure = ($access === 'Vendor (Closure)');
     const ON_PROGRESS_STATUS = '03. On Progress';
     const CAN_REQUEST_ROLLBACK = IS_VENDOR_CLOSURE; // request roll back (Vendor Closure)
     const CAN_APPROVE_ROLLBACK = IS_PM_CLOSURE; // approve/reject request roll back (PM Closure)
+    const NY_PROGRESS_STATUS = '04. NY Progress';
+    // Tombol Change Status (04. NY Progress <-> 06. No Need): Admin(Closure), PM (Closure), Super Admin
+    const CAN_CHANGE_STATUS = ['Admin(Closure)', 'PM (Closure)', 'Super Admin'].includes(USER_ACCESS);
 
     // ── STATE ─────────────────────────────────────────────────────────────────────
     let allRows = [];
@@ -3507,7 +3537,7 @@ $is_vendor_closure = ($access === 'Vendor (Closure)');
       <td>${escHtml(r.vendor       || '—')}</td>
       <td>${escHtml(r.city         || '—')}</td>
       <td>${escHtml(r.region       || '—')}</td>
-      <td><span class="status-pill ${sc}"><i class="bi ${icon}"></i>${escHtml(r.survey_status || '—')}</span></td>
+      <td><div class="status-cell"><span class="status-pill ${sc}"><i class="bi ${icon}"></i>${escHtml(r.survey_status || '—')}</span>${statusToggleHtml(r, i + start)}</div></td>
       <td class="center">${escHtml(r.plan_closure_qty || '—')}</td>
       <td class="center">${closureCell}</td>
       <td>${escHtml(approvalByText(r) || '—')}</td>
@@ -4298,6 +4328,47 @@ $is_vendor_closure = ($access === 'Vendor (Closure)');
         if (btn) btn.disabled = false;
       } finally {
         noNeedAreaBusy = false;
+      }
+    }
+
+    // ── CHANGE STATUS (04. NY Progress <-> 06. No Need) ──────────────────────────
+    // Tombol hanya muncul untuk Admin(Closure), PM (Closure), Super Admin,
+    // dan hanya pada baris berstatus 04. NY Progress atau 06. No Need.
+    let changeStatusBusy = false;
+
+    function statusToggleHtml(r, idx) {
+      if (!CAN_CHANGE_STATUS || !r.closure_id) return '';
+      const st = r.survey_status || '';
+      if (st !== NY_PROGRESS_STATUS && st !== NO_NEED_STATUS) return '';
+      const target = (st === NO_NEED_STATUS) ? NY_PROGRESS_STATUS : NO_NEED_STATUS;
+      return `<button class="cell-btn status-toggle" type="button" title="Ubah status menjadi ${escAttr(target)}" onclick="changeSurveyStatus(${idx}, this)"><i class="bi bi-arrow-left-right"></i> Change</button>`;
+    }
+
+    async function changeSurveyStatus(idx, btn) {
+      if (changeStatusBusy || !CAN_CHANGE_STATUS) return;
+      const row = filteredRows[idx];
+      if (!row || !row.closure_id || ![NY_PROGRESS_STATUS, NO_NEED_STATUS].includes(row.survey_status)) {
+        showToast('Change Status hanya untuk status 04. NY Progress atau 06. No Need.', true);
+        return;
+      }
+      changeStatusBusy = true;
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch('../../API/admin/survey/change_survey_status.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ closure_id: row.closure_id })
+        });
+        const data = await res.json().catch(() => ({ success: false, message: 'Respons server tidak valid.' }));
+        if (!res.ok || !data.success) throw new Error(data.message || `Change Status gagal (HTTP ${res.status}).`);
+
+        showToast(data.message || 'Status berhasil diubah.');
+        fetchData(); // refresh pivot, filter & tabel
+      } catch (e) {
+        showToast(e.message || 'Change Status gagal.', true);
+        if (btn) btn.disabled = false;
+      } finally {
+        changeStatusBusy = false;
       }
     }
 
